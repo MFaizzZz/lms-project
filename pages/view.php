@@ -1,5 +1,5 @@
 <?php
-require 'config.php';
+require __DIR__ . '/../config.php';
 $pdo = db_connect();
 require_login();
 $u = current_user();
@@ -90,13 +90,13 @@ $com = $com_stmt->fetchAll();
   <meta charset="utf-8">
   <title>Detail Tugas - <?=htmlspecialchars($a['title'])?></title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../style.css">
 </head>
 <body class="container py-4">
-<a href="<?= $u['role'] === 'teacher' ? 'teacher.php' : 'student.php' ?>" class="btn btn-sm btn-secondary mb-2">Kembali</a>
+<a href="<?= $u['role'] === 'teacher' ? '../teacher/teacher.php' : '../student/student.php' ?>" class="btn btn-sm btn-secondary mb-2">Kembali</a>
 <h3><?=htmlspecialchars($a['title'])?></h3>
 <p><b>Kelas:</b> <?=htmlspecialchars($a['class_name'])?> | <b>Batas:</b> <?=htmlspecialchars($a['due_date'])?></p>
-<?php if(!empty($a['file'])): ?><p><a href="<?=htmlspecialchars($a['file'])?>" class="btn btn-outline-primary btn-sm">Unduh Lampiran</a></p><?php endif; ?>
+<?php if(!empty($a['file'])): ?><p><a href="<?=htmlspecialchars(app_url($a['file']))?>" class="btn btn-outline-primary btn-sm">Unduh Lampiran</a></p><?php endif; ?>
 
 <hr>
 
@@ -136,7 +136,7 @@ $com = $com_stmt->fetchAll();
           <?php foreach($subs as $s): ?>
             <tr>
               <td><?=htmlspecialchars($s['name'])?></td>
-              <td><a href="<?=htmlspecialchars($s['file'])?>">Unduh</a></td>
+              <td><a href="<?=htmlspecialchars(app_url($s['file']))?>">Unduh</a></td>
               <td><?=$s['submitted_at']?></td>
               <td><?=htmlspecialchars($s['grade'])?></td>
               <td><?=htmlspecialchars($s['feedback'])?></td>
@@ -158,7 +158,7 @@ $com = $com_stmt->fetchAll();
   <h5>File Anda & Status</h5>
   <?php if(isset($my_sub) && $my_sub): ?>
     <div class="card p-3">
-        <p>File: <a href="<?=htmlspecialchars($my_sub['file'])?>">Unduh</a></p>
+        <p>File: <a href="<?=htmlspecialchars(app_url($my_sub['file']))?>">Unduh</a></p>
         <p>Waktu Pengumpulan: **<?=$my_sub['submitted_at']?>**</p>
         <p>Nilai: **<?=htmlspecialchars($my_sub['grade']) ?: 'Belum dinilai'?>**</p>
         <p>Feedback: <?=htmlspecialchars($my_sub['feedback']) ?: 'Belum ada feedback'?></p>
@@ -168,7 +168,7 @@ $com = $com_stmt->fetchAll();
     </div>
   <?php else: ?>
     <div class="alert alert-info">Anda belum mengumpulkan tugas ini.</div>
-    <form method="post" action="student.php" enctype="multipart/form-data" class="card p-3">
+    <form method="post" action="../student/student.php" enctype="multipart/form-data" class="card p-3">
         <p class="text-danger">Saat ini, pengumpulan dilakukan melalui halaman **student.php**.</p>
         <input type="hidden" name="assignment_id" value="<?=intval($assignment_id)?>">
         </form>
@@ -177,5 +177,5 @@ $com = $com_stmt->fetchAll();
 
 </body>
 </html>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../style.css">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">

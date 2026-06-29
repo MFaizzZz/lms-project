@@ -1,5 +1,5 @@
 <?php
-require "config.php";
+require __DIR__ . '/../config.php';
 require_login();
 $pdo = db_connect();
 $user = current_user();
@@ -1333,7 +1333,7 @@ html, body { background: var(--bg); color: var(--text); font-family: 'Plus Jakar
     <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
   </button>
   <div class="sidebar-logo">
-    <div class="logo-mark"><img src="assets/SIPANDA.png" alt="Logo"></div>
+    <div class="logo-mark"><img src="../assets/SIPANDA.png" alt="Logo"></div>
     <span>SIPANDA</span>
   </div>
   <div class="admin-badge">Panel Administrator</div>
@@ -1366,7 +1366,7 @@ html, body { background: var(--bg); color: var(--text); font-family: 'Plus Jakar
  
   <div class="sidebar-spacer"></div>
   <div class="logout-card">
-    <a href="logout.php" class="nav-item logout">
+    <a href="../auth/logout.php" class="nav-item logout">
       <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
       Logout
     </a>
@@ -1381,7 +1381,7 @@ html, body { background: var(--bg); color: var(--text); font-family: 'Plus Jakar
         <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="5" x2="21" y2="5"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="3" y1="20" x2="21" y2="20"/></svg>
       </button>
       <div class="mobile-topbar-logo">
-        <div class="logo-mark"><img src="assets/SIPANDA.png" alt="Logo"></div>
+        <div class="logo-mark"><img src="../assets/SIPANDA.png" alt="Logo"></div>
         <span>SIPANDA</span>
       </div>
       <span class="topbar-title" id="topbar-title"><?= htmlspecialchars($current_topbar_title) ?></span>
@@ -2455,6 +2455,6 @@ function openEditMapel(id, nama, deskripsi) {
   openModal('modal-edit-mapel');
 }
   </script>
-<script src="assets/realtime-notifications.js"></script>
+<script src="../assets/realtime-notifications.js"></script>
 </body>
 </html>

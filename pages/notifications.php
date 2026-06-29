@@ -1,5 +1,5 @@
 <?php
-require 'config.php';
+require __DIR__ . '/../config.php';
 $pdo=db_connect();
 require_login();
 $u=current_user();
@@ -9,5 +9,5 @@ $st->execute([$id]);
 $n=$st->fetchAll();
 foreach($n as $x) echo "<div class='alert alert-warning'>Tugas <b>{$x['title']}</b> terlambat! Batas: {$x['due_date']}</div>";
 ?>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../style.css">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">

@@ -1,5 +1,5 @@
 (function () {
-  const endpoint = window.SIPANDA_NOTIFICATION_ENDPOINT || 'notification_api.php';
+  const endpoint = window.SIPANDA_NOTIFICATION_ENDPOINT || new URL('../api/notification_api.php', document.currentScript.src).href;
   const seenPrefix = 'sipanda-notification-seen:';
   const dismissedPrefix = 'sipanda-notification-dismissed:';
   const pollMs = 30000;

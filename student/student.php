@@ -1,5 +1,5 @@
 <?php
-require 'config.php';
+require __DIR__ . '/../config.php';
 require_login();
 $pdo = db_connect();
 $user = current_user();
@@ -436,7 +436,7 @@ $logs = $logs_stmt->fetchAll(PDO::FETCH_ASSOC);
   
   <aside class="sidebar" id="sidebar">
     <div class="sidebar-logo">
-      <div class="logo-mark"><img src="assets/sipanda.png" alt="logo"></div>
+      <div class="logo-mark"><img src="../assets/sipanda.png" alt="logo"></div>
       <span>SIPANDA</span>
     </div>
     <span class="nav-label">Menu</span>
@@ -454,7 +454,7 @@ $logs = $logs_stmt->fetchAll(PDO::FETCH_ASSOC);
     </a>
     <div class="sidebar-spacer"></div>
     <div class="logout-card">
-      <a href="logout.php" class="nav-item logout">
+      <a href="../auth/logout.php" class="nav-item logout">
         <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
         Logout
       </a>
@@ -605,7 +605,7 @@ $logs = $logs_stmt->fetchAll(PDO::FETCH_ASSOC);
 
                         <?php if (!empty($a['file'])): ?>
                           <div class="assign-attachment">
-                            <a href="<?= htmlspecialchars($a['file']) ?>" target="_blank" class="file-link" rel="noopener">
+                            <a href="<?= htmlspecialchars(app_url($a['file'])) ?>" target="_blank" class="file-link" rel="noopener">
                               <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                               Lampiran: <?= htmlspecialchars(basename($a['file'])) ?>
                             </a>
@@ -727,7 +727,7 @@ $logs = $logs_stmt->fetchAll(PDO::FETCH_ASSOC);
     <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
     <span>Tugas</span>
   </a>
-  <a href="logout.php" class="mobile-nav-item">
+  <a href="../auth/logout.php" class="mobile-nav-item">
     <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
     <span>Keluar</span>
   </a>
@@ -753,6 +753,6 @@ function switchTab(i, tab, btn) {
   btn.classList.add('active');
 }
 </script>
-<script src="assets/realtime-notifications.js"></script>
+<script src="../assets/realtime-notifications.js"></script>
 </body>
 </html>

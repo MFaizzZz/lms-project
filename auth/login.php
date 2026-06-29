@@ -1,5 +1,5 @@
 <?php
-require "config.php";
+require __DIR__ . '/../config.php';
 session_start();
 $pdo = db_connect();
  
@@ -36,11 +36,11 @@ if ($user && password_verify($pass, $user['password'])) {
         ->execute([$user['id'], "Login ke sistem"]);
  
     if ($user['role'] === 'teacher') {
-        header("Location: teacher.php");
+        header("Location: " . app_url("teacher/teacher.php"));
     } elseif ($user['role'] === 'student') {
-        header("Location: student.php");
+        header("Location: " . app_url("student/student.php"));
     } elseif ($user['role'] === 'admin') {
-        header("Location: admin.php");
+        header("Location: " . app_url("admin/admin.php"));
     }
  
     exit();
@@ -57,10 +57,9 @@ if (!empty($_SERVER['HTTP_X_FORWARDED_PROTO'])) {
     $requestScheme = 'https';
 }
 
-$basePath = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'])), '/');
-$siteUrl = $requestScheme . '://' . $_SERVER['HTTP_HOST'] . $basePath;
+$siteUrl = $requestScheme . '://' . $_SERVER['HTTP_HOST'] . app_url('');
 $pageUrl = $requestScheme . '://' . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'];
-$previewImage = $siteUrl . '/assets/sipanda.png';
+$previewImage = $requestScheme . '://' . $_SERVER['HTTP_HOST'] . app_url('assets/sipanda.png');
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -112,7 +111,7 @@ $previewImage = $siteUrl . '/assets/sipanda.png';
       content: "";
       position: fixed;
       inset: 0;
-      background: url('assets/belajar.png') no-repeat center bottom;
+      background: url('../assets/belajar.png') no-repeat center bottom;
       background-size: min(1400px, 110vw);
       opacity: 0.1;
       pointer-events: none;
@@ -346,7 +345,7 @@ $previewImage = $siteUrl . '/assets/sipanda.png';
 <div class="card">
  
   <div class="logo">
-    <img src="assets/SIPANDA.png" alt="Logo SIPANDA" class="logo-img">
+    <img src="../assets/SIPANDA.png" alt="Logo SIPANDA" class="logo-img">
     <h1>SIPANDA</h1>
   </div>
  

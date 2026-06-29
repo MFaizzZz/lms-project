@@ -1,5 +1,5 @@
 <?php
-require "config.php";
+require __DIR__ . '/../config.php';
 require_login();
 $pdo = db_connect();
 $user = current_user();
@@ -38,7 +38,8 @@ function upload_assignment_file(array $file, string &$task_error): ?string
     }
 
     $folder = "uploads/assignments/";
-    if (!is_dir($folder) && !mkdir($folder, 0777, true)) {
+    $target_folder = APP_ROOT . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $folder);
+    if (!is_dir($target_folder) && !mkdir($target_folder, 0777, true)) {
         $task_error = "Folder upload tugas tidak bisa dibuat.";
         return null;
     }
@@ -51,7 +52,8 @@ function upload_assignment_file(array $file, string &$task_error): ?string
     }
 
     $assignment_file = $folder . time() . '_' . $safe_name . '.' . $extension;
-    if (!move_uploaded_file($file['tmp_name'], $assignment_file)) {
+    $target_file = APP_ROOT . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $assignment_file);
+    if (!move_uploaded_file($file['tmp_name'], $target_file)) {
         $task_error = "File lampiran tidak berhasil disimpan.";
         return null;
     }
@@ -65,7 +67,7 @@ function delete_assignment_file(?string $file): void
         return;
     }
 
-    $path = __DIR__ . DIRECTORY_SEPARATOR . str_replace(['/', '\\'], DIRECTORY_SEPARATOR, $file);
+    $path = APP_ROOT . DIRECTORY_SEPARATOR . str_replace(['/', '\\'], DIRECTORY_SEPARATOR, $file);
     if (is_file($path)) {
         @unlink($path);
     }
@@ -604,7 +606,7 @@ $total_submission = $stmt->fetch()['total'];
     </button>
  
     <div class="sidebar-logo">
-      <div class="logo-mark"><img src="assets/SIPANDA.png" alt="Logo"></div>
+      <div class="logo-mark"><img src="../assets/SIPANDA.png" alt="Logo"></div>
       <span>SIPANDA</span>
     </div>
  
@@ -624,7 +626,7 @@ $total_submission = $stmt->fetch()['total'];
  
     <div class="sidebar-spacer"></div>
     <div class="logout-card">
-      <a href="logout.php" class="nav-item logout">
+      <a href="../auth/logout.php" class="nav-item logout">
         <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
         Logout
       </a>
@@ -783,7 +785,7 @@ $total_submission = $stmt->fetch()['total'];
                       <?php endif; ?>
                       <?php if (!empty($a['file'])): ?>
                         <div class="assign-attachment">
-                          <a href="<?= htmlspecialchars($a['file']) ?>" target="_blank" class="file-link" rel="noopener">
+                          <a href="<?= htmlspecialchars(app_url($a['file'])) ?>" target="_blank" class="file-link" rel="noopener">
                             <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                             Lampiran: <?= htmlspecialchars(basename($a['file'])) ?>
                           </a>
@@ -994,7 +996,7 @@ $total_submission = $stmt->fetch()['total'];
     document.body.style.overflow = '';
   }
 </script>
-<script src="assets/realtime-notifications.js"></script>
+<script src="../assets/realtime-notifications.js"></script>
  
 </body>
 </html>

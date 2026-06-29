@@ -1,5 +1,5 @@
 <?php
-require "config.php";
+require __DIR__ . '/../config.php';
 $pdo = db_connect();
 
 session_start();
@@ -23,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $motivasi = $pdo->query("SELECT quote FROM login_quote ORDER BY RAND() LIMIT 1")->fetchColumn();
         $_SESSION['motivasi'] = $motivasi;
 
-        header("Location: student_progress.php");
+        header("Location: " . app_url("student/student_progres.php"));
         exit();
     } else {
         $error = "Email atau password salah!";
@@ -36,8 +36,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
 <meta charset="utf-8">
 <title>Login Siswa - LMS Premium</title>
-<link href="bootstrap.min.css" rel="stylesheet">
-<link href="style.css" rel="stylesheet">
+<link href="../bootstrap.min.css" rel="stylesheet">
+<link href="../style.css" rel="stylesheet">
 <style>
 body {
   min-height: 100vh;
@@ -51,7 +51,7 @@ body::before {
   content: "";
   position: fixed;
   inset: 0;
-  background: url('assets/belajar.png') no-repeat center bottom;
+  background: url('../assets/belajar.png') no-repeat center bottom;
   background-size: min(1400px, 110vw);
   opacity: 0.1;
   pointer-events: none;

@@ -1,4 +1,6 @@
 <?php
+define('APP_ROOT', __DIR__);
+
 $host = "localhost";
 $db   = "lms_db";
 $user = "root";
@@ -19,7 +21,7 @@ function db_connect() {
 function require_login() {
   session_start();
   if (!isset($_SESSION['login'])) {
-      header("Location: login.php");
+      header("Location: " . app_url("auth/login.php"));
       exit;
   }
 }
@@ -27,6 +29,16 @@ function require_login() {
 function current_user() {
   return $_SESSION;
 }
+
+function app_url(string $path = ""): string {
+  $scriptDir = str_replace("\\", "/", dirname($_SERVER["SCRIPT_NAME"] ?? ""));
+  $section = basename($scriptDir);
+
+  if (in_array($section, ["auth", "admin", "teacher", "student", "pages", "api"], true)) {
+    $scriptDir = dirname($scriptDir);
+  }
+
+  $base = rtrim($scriptDir, "/");
+  return ($base === "" ? "" : $base) . "/" . ltrim($path, "/");
+}
 ?>
-<link rel="stylesheet" href="style.css">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">

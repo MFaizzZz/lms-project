@@ -1,5 +1,5 @@
 <?php
-require "config.php";
+require __DIR__ . '/../config.php';
 require_login();
 $pdo = db_connect();
 $user = current_user();
@@ -38,15 +38,15 @@ $log = $acto->fetchAll();
 <head>
 <meta charset="utf-8">
 <title>Progres Belajar Siswa</title>
-<link href="bootstrap.min.css" rel="stylesheet">
-<link href="style.css" rel="stylesheet">
-<script src="chart.js"></script>
+<link href="../bootstrap.min.css" rel="stylesheet">
+<link href="../style.css" rel="stylesheet">
+<script src="../chart.js"></script>
 </head>
 <body class="container py-4">
 
 <h3>Halo, <?= htmlspecialchars($user['name']) ?></h3>
 <div class="motivasi-box">"<?= htmlspecialchars($_SESSION['motivasi']) ?>"</div>
-<a href="logout.php" class="btn btn-danger btn-sm mb-4">Logout</a>
+<a href="../auth/logout.php" class="btn btn-danger btn-sm mb-4">Logout</a>
 
 <div class="row">
   <div class="col-md-3"><div class="task-card"><h6>Total Tugas</h6><h4><?= $total_assignment ?></h4></div></div>

@@ -1,5 +1,5 @@
 <?php
-require 'config.php';
+require __DIR__ . '/../config.php';
 $pdo = db_connect();
 require_login();
 $u = current_user();
@@ -32,7 +32,7 @@ if($view_id){
 <head>
   <title>Kelola Kelas</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../style.css">
 </head>
 <body class="container py-4">
 <a href="teacher.php" class="btn btn-sm btn-secondary mb-2">Kembali</a>
@@ -75,5 +75,5 @@ if($view_id){
 
 </body>
 </html>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../style.css">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">

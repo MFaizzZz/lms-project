@@ -1,5 +1,5 @@
 <?php
-require 'config.php';
+require __DIR__ . '/../config.php';
 require_login();
 $pdo = db_connect();
 $user = current_user();
@@ -46,10 +46,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $assignment_id) {
                 $err = "⚠ Maks filesize 2MB!";
             } else {
                 $folder = "uploads/submissions/";
-                if (!is_dir($folder)) mkdir($folder,0777,true);
+                $target_folder = APP_ROOT . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $folder);
+                if (!is_dir($target_folder)) mkdir($target_folder,0777,true);
 
                 $path = $folder . time() . "_" . basename($_FILES['file_answer']['name']);
-                move_uploaded_file($_FILES['file_answer']['tmp_name'], $path);
+                $target_file = APP_ROOT . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $path);
+                move_uploaded_file($_FILES['file_answer']['tmp_name'], $target_file);
 
                 $stmt = $pdo->prepare("INSERT INTO submission (assignment_id, user_id, file, text_answer, submitted_at, late) VALUES (?, ?, ?, '', ?, ?)");
                 $stmt->execute([$assignment_id, $user['id'], $path, $submitted_at, $late]);

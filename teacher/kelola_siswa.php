@@ -1,5 +1,5 @@
 <?php
-require 'config.php';
+require __DIR__ . '/../config.php';
 require_login();
 $pdo  = db_connect();
 $user = current_user();
@@ -270,7 +270,7 @@ tbody tr:hover{background:#fafafa}
  
 <div class="topbar">
   <div class="topbar-left">
-    <a href="<?= $user['role'] === 'admin' ? 'admin.php' : 'teacher.php' ?>" class="back-btn">
+    <a href="<?= $user['role'] === 'admin' ? '../admin/admin.php' : 'teacher.php' ?>" class="back-btn">
       <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
       Dashboard
     </a>

@@ -1,6 +1,6 @@
 <?php
 ob_start();
-require 'config.php';
+require __DIR__ . '/../config.php';
 require_login();
 ob_end_clean();
 
@@ -85,7 +85,7 @@ try {
                 $minutes <= 180 ? 'danger' : 'warning',
                 'Deadline tugas mendekat',
                 htmlspecialchars_decode($row['title']) . ' (' . $row['mapel_label'] . ') batasnya ' . timeLeftText($minutes) . '.',
-                'student.php#tugas'
+                app_url('student/student.php#tugas')
             );
         }
 
@@ -111,7 +111,7 @@ try {
                 'info',
                 'Tugas baru tersedia',
                 htmlspecialchars_decode($row['title']) . ' untuk ' . $row['mapel_label'] . ' sudah ditambahkan.',
-                'student.php#tugas'
+                app_url('student/student.php#tugas')
             );
         }
 
@@ -141,7 +141,7 @@ try {
                         'success',
                         'Nilai/feedback tersedia',
                         'Tugas ' . htmlspecialchars_decode($row['title']) . ' sudah memiliki nilai atau feedback.',
-                        'student.php#tugas'
+                        app_url('student/student.php#tugas')
                     );
                 }
             }
@@ -168,7 +168,7 @@ try {
                     'info',
                     'Tugas baru dikumpulkan',
                     $row['name'] . ' mengumpulkan tugas ' . htmlspecialchars_decode($row['title']) . '.',
-                    'cek_tugas.php'
+                    app_url('teacher/cek_tugas.php')
                 );
             }
         }
@@ -199,7 +199,7 @@ try {
                 'warning',
                 'Deadline tugas mendekat',
                 htmlspecialchars_decode($row['title']) . ' berakhir ' . timeLeftText(max(0, intval($row['minutes_left']))) . '. ' . $missing . ' siswa belum mengumpulkan.',
-                'cek_tugas.php?assignment_id=' . intval($row['id'])
+                app_url('teacher/cek_tugas.php?assignment_id=' . intval($row['id']))
             );
         }
     }
@@ -215,7 +215,7 @@ try {
                     'warning',
                     'Permintaan reset password',
                     $pending . ' permintaan reset password menunggu diproses.',
-                    'admin.php?tab=laporan_password'
+                    app_url('admin/admin.php?tab=laporan_password')
                 );
             }
         }
@@ -230,7 +230,7 @@ try {
                     'info',
                     'Aktivitas tugas terbaru',
                     $recentSubmissions . ' pengumpulan tugas masuk dalam 12 jam terakhir.',
-                    'admin.php'
+                    app_url('admin/admin.php')
                 );
             }
         }

@@ -1,5 +1,5 @@
 <?php
-require 'config.php';
+require __DIR__ . '/../config.php';
 require_login();
 $pdo = db_connect();
 $user = current_user();
@@ -24,8 +24,8 @@ $data = $data->fetchAll(PDO::FETCH_ASSOC);
 <head>
 <meta charset='utf-8'>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-<script src="chart.js"></script>
-<link rel="stylesheet" href="style.css">
+<script src="../chart.js"></script>
+<link rel="stylesheet" href="../style.css">
 <title>Statistik Pengumpulan</title>
 </head>
 <body class="container py-4">
@@ -54,5 +54,5 @@ new Chart(document.getElementById('chart'), {
 
 </body>
 </html>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../style.css">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">

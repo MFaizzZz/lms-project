@@ -1,5 +1,5 @@
 <?php
-require 'config.php';
+require __DIR__ . '/../config.php';
 require_login();
 $pdo  = db_connect();
 $user = current_user();
@@ -360,7 +360,7 @@ tbody tr:hover{background:#fafafa}
                   "id"           => $s["id"],
                   "student_name" => $s["student_name"],
                   "text_answer"  => $s["text_answer"],
-                  "file"         => $s["file"],
+                  "file"         => $s["file"] ? app_url($s["file"]) : "",
                   "submitted_at" => date("d M Y, H:i", strtotime($s["submitted_at"])),
                   "late"         => (bool)$s["late"],
                   "nilai"        => $s["nilai"],

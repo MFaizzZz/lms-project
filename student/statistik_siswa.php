@@ -1,5 +1,5 @@
 <?php
-require "config.php";
+require __DIR__ . '/../config.php';
 require_login();
  
 $pdo = db_connect();
@@ -533,7 +533,7 @@ body {
 <div class="sidebar" id="sidebar">
   <div class="sidebar-logo">
     <div class="logo-mark">
-      <img src="assets/sipanda.png" alt="">
+      <img src="../assets/sipanda.png" alt="">
     </div>
     <span>SIPANDA</span>
   </div>
@@ -552,7 +552,7 @@ body {
   </a>
   <div class="sidebar-spacer"></div>
   <div style="background:rgb(249,249,249);border-radius:6px;padding:6px;margin-top:12px;">
-    <a href="logout.php" class="nav-item" style="color:#ef4444;">
+    <a href="../auth/logout.php" class="nav-item" style="color:#ef4444;">
       <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
       Logout
     </a>
@@ -701,7 +701,7 @@ body {
     <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
     <span>Tugas</span>
   </a>
-  <a href="logout.php" class="mobile-nav-item">
+  <a href="../auth/logout.php" class="mobile-nav-item">
     <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
     <span>Keluar</span>
   </a>
@@ -768,6 +768,6 @@ new Chart(ctx, {
   }
 });
 </script>
-<script src="assets/realtime-notifications.js"></script>
+<script src="../assets/realtime-notifications.js"></script>
 </body>
 </html> 
